@@ -22,7 +22,7 @@ in
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "mxu-unwrapped";
-  version = "2.11.0";
+  version = "2.12.0";
 
   __structuredAttrs = true;
 
@@ -30,7 +30,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "MistEO";
     repo = "MXU";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-a3qgTXB1eeJsW3wIYL4HsuR8Oe8k5BCn8t1BpbpgI7E=";
+    hash = "sha256-JP8UBWNhuHHamHM0nyAGndDT4F6w7uOndNH4iQR/110=";
   };
 
   pnpmDeps = fetchPnpmDeps {
