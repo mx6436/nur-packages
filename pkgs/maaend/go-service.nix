@@ -15,7 +15,7 @@ buildGoModule (finalAttrs: {
     meta
     ;
 
-  vendorHash = "sha256-bNh605xWBDPdYoWyblpp8kXTB8kPu2NN127g/6mwGBQ=";
+  vendorHash = "sha256-WN/YvBhl8nWj4zYnI38SWHsi2SsvlPt2nGkq+11Ii7E=";
 
   __structuredAttrs = true;
 

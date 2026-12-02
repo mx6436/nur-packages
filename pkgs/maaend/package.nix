@@ -16,13 +16,13 @@
 
 let
   pname = "maaend";
-  version = "3.4.0-beta.3";
+  version = "3.4.0-beta.5";
 
   src = fetchFromGitHub {
     owner = "MaaEnd";
     repo = "MaaEnd";
     tag = "v${version}";
-    hash = "sha256-eL42mRAJFETZzfD2+Z8mq/NM/jYxXipeOd77GLxU8JY=";
+    hash = "sha256-ap+Ifew0vudcC7cU8BDaGpPjsKLFq1IiXZenyQOS0A8=";
   };
 
   # agent/cpp-algo/MaaUtils submodule
@@ -37,8 +37,8 @@ let
   maaendAI = fetchFromGitHub {
     owner = "MaaEnd";
     repo = "MaaEnd-AI";
-    rev = "3ac3493656b7d8835b81566f1537ef462862d167";
-    hash = "sha256-wwoXBcNx2dguY56H/U53iljHVd1wbmihil0QGkV2++g=";
+    rev = "4a053d37995aaf2285690c441c8b7d158671cdbf";
+    hash = "sha256-N5O5RAAfARORKmJwhw8ikjpBxxTYNneanntDTjCiNgA=";
   };
 
   go-service = callPackage ./go-service.nix {
