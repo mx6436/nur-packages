@@ -25,8 +25,8 @@ let
   MaaUtils = fetchFromGitHub {
     owner = "MaaXYZ";
     repo = "MaaUtils";
-    rev = "af3fce72982c009ad55c02f47b41e13082738eb9";
-    hash = "sha256-sGbnHCFyYGKubOEbEm7hMAhvhkZrzKgWdNzI1i7xyIc=";
+    rev = "a069aac39078e4d0312bfcffc55060ddf384fd74";
+    hash = "sha256-5qz8jUmJQLMMgaGNDKlRKj582rEqpazovOy/PWbxOXI=";
   };
 
   # runtime agent binaries, installed to $out/share/MaaAgentBinary
@@ -40,7 +40,7 @@ in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "maa-framework";
-  version = "6.0.0-beta.3";
+  version = "6.0.0-beta.4";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -49,7 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "MaaXYZ";
     repo = "MaaFramework";
     tag = "v${finalAttrs.version}";
-    sha256 = "sha256-1LjjSnEbSgAslFBkk4KKUwiTq9VSYIjh4xmpgKNZPwM=";
+    sha256 = "sha256-Tt9I3wALyw+953KBYEtETrKLcoCi3VBnMRvpW5Llxhw=";
   };
 
   nativeBuildInputs = [
