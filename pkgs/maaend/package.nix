@@ -16,13 +16,13 @@
 
 let
   pname = "maaend";
-  version = "3.4.0-rc.1";
+  version = "3.4.0";
 
   src = fetchFromGitHub {
     owner = "MaaEnd";
     repo = "MaaEnd";
     tag = "v${version}";
-    hash = "sha256-FU3rOMopLA9f5db8pfPcRBQs1mfUrToUrVVv4sXO8Ms=";
+    hash = "sha256-R1C/600iYIqBH5QtWanOwKnbF8ayUDgSeVv/AHqRjVE=";
   };
 
   # agent/cpp-algo/MaaUtils submodule
