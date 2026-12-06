@@ -40,7 +40,7 @@ in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "maa-framework";
-  version = "6.0.0-beta.4";
+  version = "6.0.0";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -49,7 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "MaaXYZ";
     repo = "MaaFramework";
     tag = "v${finalAttrs.version}";
-    sha256 = "sha256-Tt9I3wALyw+953KBYEtETrKLcoCi3VBnMRvpW5Llxhw=";
+    sha256 = "sha256-k0C994qR4Fa2KSE8mg6UU2v1/Pzphb0FiYDTWP9EXa4=";
   };
 
   nativeBuildInputs = [
