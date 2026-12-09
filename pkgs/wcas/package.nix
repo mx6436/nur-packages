@@ -29,6 +29,7 @@
   wayland,
   wayland-protocols,
   wayland-scanner,
+  xwayland,
 }:
 
 let
@@ -104,6 +105,13 @@ stdenv.mkDerivation {
     substituteInPlace tools/CMakeLists.txt \
       --replace-fail 'install(TARGETS wcasctl RUNTIME DESTINATION' \
       'install(TARGETS wcasctl wcasrun RUNTIME DESTINATION'
+
+    # XwaylandBridge probes hardcoded FHS paths; point it at the Nix store copy
+    substituteInPlace src/SKL/WCAS/Private/Compositor/Linux/XWayland.cpp \
+      --replace-fail '::access("/usr/bin/Xwayland", X_OK) != 0 && ::access("/usr/local/bin/Xwayland", X_OK) != 0' \
+      '::access("${xwayland}/bin/Xwayland", X_OK) != 0' \
+      --replace-fail '::execlp("Xwayland", "Xwayland"' \
+      '::execlp("${xwayland}/bin/Xwayland", "Xwayland"'
   '';
 
   meta = {
