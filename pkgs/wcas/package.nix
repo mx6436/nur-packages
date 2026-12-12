@@ -8,18 +8,15 @@
   libdrm,
   libgbm,
   libGL,
+  libpng,
   liburing,
   libx11,
-  libxau,
   libxcb,
-  libxdmcp,
-  libxext,
   libxi,
   libxkbcommon,
   libxtst,
   meson,
   ninja,
-  opencv4,
   pcre2,
   pkg-config,
   python3,
@@ -41,13 +38,13 @@ in
 
 stdenv.mkDerivation {
   pname = "wcas";
-  version = "0-unstable-2026-12-06";
+  version = "0-unstable-2026-12-11";
 
   src = fetchFromGitHub {
     owner = "Sukanle";
     repo = "WCAS";
-    rev = "afbbc830c97fe75ee7a11ce0cc0158ebcc1ceca9";
-    hash = "sha256-pZb3/oDmNEb/yuHMFZcgn2h2gObFgTwa71NpwIH9rR4=";
+    rev = "644a72f24c4d5d59f10d9d103d4d6ea81ad34d8d";
+    hash = "sha256-1lkSuWT6Yh0n8f53FKcBYqcvsfcfHDEGV9uuTSZ44z4=";
   };
 
   nativeBuildInputs = [
@@ -67,16 +64,13 @@ stdenv.mkDerivation {
     libdrm
     libgbm
     libGL
+    libpng
     liburing
     libx11
-    libxau
     libxcb
-    libxdmcp
-    libxext
     libxi
     libxkbcommon
     libxtst
-    opencv4
     pcre2
     tomlplusplus
     vulkan-loader
