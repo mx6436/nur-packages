@@ -1,0 +1,14 @@
+--- a/src/update.rs
++++ b/src/update.rs
+@@ -10,7 +10,11 @@
+ 
+ use crate::{AppState, Message, State};
+ 
++#[allow(unreachable_code)]
+ pub fn check_for_new_version() -> Result<Option<Release>> {
++    // Irminsul is updated through the package manager, so never self-update.
++    return Ok(None);
++
+     // This needs to be outside of an async context otherwise it panics.
+     let releases = thread::spawn(move || -> Result<Vec<Release>> {
+         let releases = self_update::backends::github::ReleaseList::configure()

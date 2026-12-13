@@ -1,0 +1,17 @@
+{
+  "gameDataRev": "a311cd77d7dafbd2bedc7d3cac4e986c6125b586",
+  "files": {
+    "AvatarExcelConfigData.json": "sha256-2+1rT1QP4k+NltxGtUWsL4wNAZfzjkuaTKwHYqVpqJc=",
+    "AvatarSkillDepotExcelConfigData.json": "sha256-wUnxLM5N9GqprxVwGhB7QqRf63cWx/E0SMy217kCWLg=",
+    "AvatarSkillExcelConfigData.json": "sha256-15ncugLzg9rpn+MrM5NAh3P2cAH+liKAE2alJHMhAtc=",
+    "ConstValueExcelConfigData.json": "sha256-VGN6czSINfkxJ+Bby3Sr9NXJXX+wSBG4c8HKfxmZMAM=",
+    "EquipAffixExcelConfigData.json": "sha256-lp40KwEmB6QLy+VBMcNrhQ7eDK4+ybQttV++wy1ZmWU=",
+    "MaterialExcelConfigData.json": "sha256-4c+utMGM5XaVdIxi4HMhRWIJtiwW/LAHU6791vqRIXM=",
+    "ReliquaryAffixExcelConfigData.json": "sha256-Zlykw9k9opyLs1nHwtM7nCtFw17lYne8csVXl8MfnHE=",
+    "ReliquaryExcelConfigData.json": "sha256-kh8tqNeLzMPxZ8PQCtzvarh1msxptazv0fu5QT5o0Fs=",
+    "ReliquaryMainPropExcelConfigData.json": "sha256-x8nqVSD9CQoJDAx6EudQrIX9gJhaaHGUowuaolTVxgs=",
+    "ReliquarySetExcelConfigData.json": "sha256-lBNw2Tgu0KsKzwiHewzjNvKBBEC0z+rxvt5zIAKE96A=",
+    "WeaponExcelConfigData.json": "sha256-puL+wbH2uoQsAW/N6aP1SyijybCY1eYnFXRyBof5L04=",
+    "TextMap_MediumEN.json": "sha256-310+Owd6Lp6TGk6093SDXBXhNfK2jqzxXNENavmf1AQ="
+  }
+}

@@ -1,0 +1,38 @@
+--- a/src/dimbreath.rs
++++ b/src/dimbreath.rs
+@@ -39,28 +39,14 @@
+
+ impl GameDataSource for Dimbreath {
+     async fn get_latest_hash(&self) -> Result<String> {
+-        let commits = self
+-            .client
+-            .get(COMMITS_API_URL)
+-            .send()
+-            .await
+-            .context("Failed to fetch commits")?
+-            .json::<Vec<GitLabCommitEntry>>()
+-            .await
+-            .context("Failed to parse commits")?;
+-
+-        Ok(commits[0].id.clone())
++        Ok(std::env::var("IRMINSUL_GAME_DATA_REV")?)
+     }
+
+-    async fn get_json_file<T: DeserializeOwned>(&self, git_ref: &str, path: &str) -> Result<T> {
+-        let url = format!("{REPO_BASE_URL}/{git_ref}/{path}");
+-        self.client
+-            .get(&url)
+-            .send()
+-            .await
+-            .with_context(|| format!("Failed to send request for {url}"))?
+-            .json::<T>()
+-            .await
+-            .with_context(|| format!("Failed to parse {url}"))
++    async fn get_json_file<T: DeserializeOwned>(&self, _git_ref: &str, path: &str) -> Result<T> {
++        let dir = std::env::var("IRMINSUL_GAME_DATA_DIR")?;
++        let file = std::fs::File::open(std::path::Path::new(&dir).join(path))
++            .with_context(|| format!("Failed to open game data file {path}"))?;
++        serde_json::from_reader(std::io::BufReader::new(file))
++            .with_context(|| format!("Failed to parse game data file {path}"))
+     }
+ }
