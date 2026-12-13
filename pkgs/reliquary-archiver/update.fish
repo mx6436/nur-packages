@@ -1,6 +1,14 @@
-#!/usr/bin/env -S nix shell nixpkgs#fish nixpkgs#nix nixpkgs#jq --command fish
+#!/usr/bin/env -S nix shell nixpkgs#fish nixpkgs#nix nixpkgs#jq nixpkgs#nix-update --command fish
 
+set package_name reliquary-archiver
 set game_data_repo Dimbreath/turnbasedgamedata
+
+echo "--- Updating $package_name ---"
+nix-update --flake $package_name
+if test $status -ne 0
+    echo "ERROR: Failed to update $package_name"
+    exit 1
+end
 
 echo "--- Fetching latest revisions ---"
 set game_data_rev (curl -fsS "https://gitlab.com/api/v4/projects/"(string replace '/' '%2F' $game_data_repo)"/repository/branches/main" | jq -er .commit.id)

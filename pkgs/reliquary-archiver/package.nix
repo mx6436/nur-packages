@@ -33,11 +33,11 @@ rustPlatform.buildRustPackage (finalAttrs: {
   src = fetchFromGitHub {
     owner = "IceDynamix";
     repo = "reliquary-archiver";
-    rev = "92a8e3a2ba3bbfd714b4b5d209406dcbb15c05d9";
-    hash = "sha256-S+nVy58Z9GrtwHcXbZ0T5/RDv9AZ/jdMWPAM2WE9Jgk=";
+    rev = "v0.20.0";
+    hash = "sha256-uqAwPHQ//RUg4D1tsKaCPXcOURTAp2qvf1uw6umqVGw=";
   };
 
-  cargoHash = "sha256-eDkCrC9oM2NE3QR/7pmh+EY7WqR3gFb1fhz0rpnGtYU=";
+  cargoHash = "sha256-mNr7CVyo0EoYXQ0ziNr/E7cwEu6gVNVx1UZ3zTQPBLw=";
 
   nativeBuildInputs = [ pkg-config ];
 
@@ -50,6 +50,12 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   postPatch = ''
     ${lib.concatStringsSep "\n" (lib.mapAttrsToList (name: file: "ln -s ${file} ${name}") files)}
+  '';
+
+  # upstream tags releases before bumping the crate version
+  preBuild = ''
+    sed -i '/^\[package\]/,/^\[/ s/^version = ".*"$/version = "${finalAttrs.version}"/' Cargo.toml
+    sed -i '/^name = "reliquary-archiver"$/{n;s/^version = ".*"$/version = "${finalAttrs.version}"/}' Cargo.lock
   '';
 
   passthru.updateScript = ./update.fish;
