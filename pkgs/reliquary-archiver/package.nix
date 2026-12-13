@@ -26,18 +26,18 @@ in
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "reliquary-archiver";
-  version = "0.19.0";
+  version = "0.20.0";
 
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
     owner = "IceDynamix";
     repo = "reliquary-archiver";
-    rev = "5e50dcbf980afe77463f9ad357001f2afa3c66fb";
-    hash = "sha256-gQix/em+QUvPov5OnZzkFaohJxv7kudevDBIH+3LDlg=";
+    rev = "92a8e3a2ba3bbfd714b4b5d209406dcbb15c05d9";
+    hash = "sha256-S+nVy58Z9GrtwHcXbZ0T5/RDv9AZ/jdMWPAM2WE9Jgk=";
   };
 
-  cargoHash = "sha256-QQc54G7a1R+Y+z/Hs/0VP5FFGwFetZr1+4654MySSWQ=";
+  cargoHash = "sha256-eDkCrC9oM2NE3QR/7pmh+EY7WqR3gFb1fhz0rpnGtYU=";
 
   nativeBuildInputs = [ pkg-config ];
 

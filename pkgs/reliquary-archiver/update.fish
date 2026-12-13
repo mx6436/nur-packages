@@ -14,7 +14,8 @@ set game_files \
     AvatarConfig.json AvatarConfigLD.json EquipmentConfig.json \
     RelicSetConfig.json ItemConfig.json AvatarSkillTreeConfig.json \
     AvatarSkillTreeConfigLD.json MultiplePathAvatarConfig.json \
-    RelicConfig.json RelicMainAffixConfig.json RelicSubAffixConfig.json
+    RelicConfig.json RelicMainAffixConfig.json RelicSubAffixConfig.json \
+    AvatarExRankConfig.json
 
 # 初始化 manifest JSON 数据
 set manifest_data (jq -n \
