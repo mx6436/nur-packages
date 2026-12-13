@@ -1,0 +1,86 @@
+# .github/workflows/update-flake-lock.yml
+name: update flake.lock
+
+permissions:
+  contents: write
+
+on:
+  schedule:
+    # 每天 01:00 运行
+    - cron: '0 1 * * *'
+      timezone: "Asia/Shanghai"
+  workflow_dispatch:
+
+concurrency:
+  group: update-flake-lock
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      - name: create app token
+        id: app-token
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ secrets.APP_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+          permission-contents: write
+
+      - name: checkout repo
+        uses: actions/checkout@v7
+        with:
+          ref: main
+          fetch-depth: 0
+          token: ${{ steps.app-token.outputs.token }}
+
+      - name: get bot identity
+        id: bot
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          APP_SLUG: ${{ steps.app-token.outputs.app-slug }}
+        run: |
+          bot_id=$(gh api "/users/${APP_SLUG}%5Bbot%5D" --jq .id 2>/dev/null || true)
+          echo "name=${APP_SLUG}[bot]" >> "$GITHUB_OUTPUT"
+          if [ -n "$bot_id" ]; then
+            echo "email=${bot_id}+${APP_SLUG}[bot]@users.noreply.github.com" >> "$GITHUB_OUTPUT"
+          else
+            echo "email=${APP_SLUG}[bot]@users.noreply.github.com" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: install nix
+        uses: cachix/install-nix-action@v32
+        with:
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+            access-tokens = github.com=${{ secrets.GITHUB_TOKEN }}
+
+      - name: update flake.lock
+        env:
+          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
+          BOT_NAME: ${{ steps.bot.outputs.name }}
+          BOT_EMAIL: ${{ steps.bot.outputs.email }}
+        run: |
+          set -euo pipefail
+
+          git config user.name "$BOT_NAME"
+          git config user.email "$BOT_EMAIL"
+
+          old_rev=$(jq -r '.nodes.nixpkgs.locked.rev' flake.lock)
+          nix flake update
+          new_rev=$(jq -r '.nodes.nixpkgs.locked.rev' flake.lock)
+
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "flake.lock is up to date"
+            echo "| flake.lock | no changes |" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          git add flake.lock
+          git commit -m "flake.lock: update" -m "nixpkgs: ${old_rev} -> ${new_rev}"
+          git pull --rebase origin main
+          git push origin main
+
+          echo "| flake.lock | ${old_rev} -> ${new_rev} |" >> "$GITHUB_STEP_SUMMARY"
