@@ -1,7 +1,7 @@
 #!/usr/bin/env -S nix shell nixpkgs#fish nixpkgs#curl nixpkgs#jq nixpkgs#gnused nixpkgs#git nixpkgs#nix --command fish
 
 set repo MaaXYZ/MaaFramework
-set pkg_file (path resolve (status dirname))/package.nix
+set pkg_file (pwd)/pkgs/maa-framework/package.nix
 
 set submodules \
     "source/MaaUtils MaaXYZ/MaaUtils MaaUtils" \

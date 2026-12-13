@@ -3,6 +3,7 @@ name: daily update
 
 permissions:
   contents: write
+  pull-requests: write
 
 on:
   schedule:
@@ -10,61 +11,229 @@ on:
     - cron: '51 20 * * *'
   workflow_dispatch:
 
+concurrency:
+  group: daily-update
+  cancel-in-progress: false
+
 jobs:
   update:
     runs-on: ubuntu-latest
+    timeout-minutes: 360
 
     steps:
+      - name: create app token
+        id: app-token
+        uses: actions/create-github-app-token@v2
+        with:
+          app-id: ${{ secrets.APP_ID }}
+          private-key: ${{ secrets.APP_PRIVATE_KEY }}
+          permission-contents: write
+          permission-pull-requests: write
+
       - name: checkout repo
         uses: actions/checkout@v7
         with:
+          ref: main
+          fetch-depth: 0
           persist-credentials: true
+          token: ${{ steps.app-token.outputs.token }}
 
-      # 准备 nix 环境以便 fish 脚本可以通过 `nix shell …` 运行
+      - name: get bot identity
+        id: bot
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          APP_SLUG: ${{ steps.app-token.outputs.app-slug }}
+        run: |
+          bot_id=$(gh api "/users/${APP_SLUG}%5Bbot%5D" --jq .id 2>/dev/null || true)
+          echo "name=${APP_SLUG}[bot]" >> "$GITHUB_OUTPUT"
+          if [ -n "$bot_id" ]; then
+            echo "email=${bot_id}+${APP_SLUG}[bot]@users.noreply.github.com" >> "$GITHUB_OUTPUT"
+          else
+            echo "email=${APP_SLUG}[bot]@users.noreply.github.com" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: install nix
         uses: cachix/install-nix-action@v32
         with:
           nix_path: nixpkgs=channel:nixos-unstable
+          extra_nix_config: |
+            experimental-features = nix-command flakes
+            access-tokens = github.com=${{ secrets.GITHUB_TOKEN }}
 
-      - name: configure git
+      - name: setup cachix
+        uses: cachix/cachix-action@v18
+        with:
+          name: mx6436
+          authToken: '${{ secrets.CACHIX_AUTH_TOKEN }}'
+
+      - name: update packages
+        continue-on-error: true
+        env:
+          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+          BOT_NAME: ${{ steps.bot.outputs.name }}
+          BOT_EMAIL: ${{ steps.bot.outputs.email }}
         run: |
-          git config user.name "github actions"
-          git config user.email "actions@github.com"
+          set -uo pipefail
 
-      - name: update reliquary-archiver
-        run: |
-          chmod +x pkgs/reliquary-archiver/update.fish
-          pkgs/reliquary-archiver/update.fish
+          nix_update() {
+            nix run nixpkgs#nix-update -- "$@"
+          }
 
-      - name: commit & push reliquary-archiver
-        run: |
-          if ! git diff --quiet pkgs/reliquary-archiver/manifest.json; then
-            OLD_REV=$(git show HEAD:pkgs/reliquary-archiver/manifest.json | jq -r '.gameDataRev' 2>/dev/null || echo "unknown")
-            NEW_REV=$(jq -r '.gameDataRev' pkgs/reliquary-archiver/manifest.json)
+          git config user.name "$BOT_NAME"
+          git config user.email "$BOT_EMAIL"
+          system=$(nix eval --raw --impure --expr 'builtins.currentSystem')
 
-            git add pkgs/reliquary-archiver/manifest.json
-            git commit -m "reliquary-archiver: update resource (${OLD_REV:0:7} -> ${NEW_REV:0:7})"
-            git push
-          else
-            echo "No changes to commit"
-          fi
+          echo "| package | result |" >> "$GITHUB_STEP_SUMMARY"
+          echo "| --- | --- |" >> "$GITHUB_STEP_SUMMARY"
+
+          for pkg_dir in pkgs/*/; do
+            pkg=$(basename "$pkg_dir")
+            if [ "$pkg" = maaend ]; then
+              continue
+            fi
+
+            echo "::group::Updating $pkg"
+
+            git switch -f -C main origin/main >/dev/null 2>&1 || true
+            git clean -fdq
+
+            branch="update/$pkg"
+            git switch -f -C "$branch" origin/main >/dev/null
+
+            msg_file=$(mktemp)
+            if nix_update --flake --use-update-script --write-commit-message "$msg_file" "$pkg"; then
+              if [ -z "$(git status --porcelain)" ]; then
+                echo "No changes for $pkg"
+                echo "| \`$pkg\` | no changes |" >> "$GITHUB_STEP_SUMMARY"
+              else
+                if [ ! -s "$msg_file" ]; then
+                  echo "$pkg: update" > "$msg_file"
+                fi
+
+                title=$(head -n1 "$msg_file")
+                case "$title" in
+                  *" -> "*)
+                    old_version=${title#*: }
+                    old_version=${old_version%% -> *}
+                    new_version=${title##* -> }
+                    if [ "$old_version" = "$new_version" ]; then
+                      title="$pkg: update"
+                      {
+                        echo "$title"
+                        tail -n +2 "$msg_file"
+                      } > "$msg_file.new"
+                      mv "$msg_file.new" "$msg_file"
+                    fi
+                    ;;
+                esac
+
+                git add -A
+                git commit -F "$msg_file"
+
+                if git push --force origin "$branch"; then
+                  desc=$(nix eval --raw ".#packages.$system.$pkg.meta.description" 2>/dev/null || true)
+                  homepage=$(nix eval --raw ".#packages.$system.$pkg.meta.homepage" 2>/dev/null || true)
+                  changelog=$(nix eval --raw ".#packages.$system.$pkg.meta.changelog" 2>/dev/null || true)
+
+                  body=$(mktemp)
+                  {
+                    echo "Automatic update generated by [nix-update](https://github.com/Mic92/nix-update) tools."
+                    rest=$(tail -n +2 "$msg_file")
+                    if [ -n "$rest" ]; then
+                      echo
+                      echo "$rest"
+                    fi
+                    if [ -n "$desc" ] || [ -n "$homepage" ] || [ -n "$changelog" ]; then
+                      echo
+                    fi
+                    if [ -n "$desc" ]; then
+                      echo "meta.description for $pkg is: $desc"
+                    fi
+                    if [ -n "$homepage" ]; then
+                      echo "meta.homepage for $pkg is: $homepage"
+                    fi
+                    if [ -n "$changelog" ]; then
+                      echo "meta.changelog for $pkg is: $changelog"
+                    fi
+                    echo
+                    echo "Changed files:"
+                    echo '```'
+                    git diff --stat origin/main
+                    echo '```'
+                  } > "$body"
+
+                  if [ -z "$(gh pr list --head "$branch" --state open --json number --jq '.[0].number')" ]; then
+                    gh pr create \
+                      --base main \
+                      --head "$branch" \
+                      --title "$title" \
+                      --body-file "$body" \
+                      || echo "::warning::Failed to create PR for $pkg"
+                  fi
+
+                  rm -f "$body"
+                  echo "| \`$pkg\` | $title |" >> "$GITHUB_STEP_SUMMARY"
+                else
+                  echo "::warning::Failed to push branch $branch"
+                  echo "| \`$pkg\` | push failed |" >> "$GITHUB_STEP_SUMMARY"
+                fi
+              fi
+            else
+              echo "::warning::nix-update failed for $pkg"
+              echo "| \`$pkg\` | failed |" >> "$GITHUB_STEP_SUMMARY"
+            fi
+
+            rm -f "$msg_file"
+            echo "::endgroup::"
+          done
+
+          exit 0
 
       - name: update maaend
+        continue-on-error: true
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ steps.app-token.outputs.token }}
+          BOT_NAME: ${{ steps.bot.outputs.name }}
+          BOT_EMAIL: ${{ steps.bot.outputs.email }}
         run: |
-          chmod +x pkgs/maaend/update.fish
-          pkgs/maaend/update.fish
+          set -uo pipefail
 
-      - name: commit & push maaend
-        run: |
-          if ! git diff --quiet pkgs/maaend/package.nix pkgs/maaend/go-service.nix; then
-            OLD_VERSION=$(git show HEAD:pkgs/maaend/package.nix | sed -nE 's/^  version = "(.*)";$/\1/p')
-            NEW_VERSION=$(sed -nE 's/^  version = "(.*)";$/\1/p' pkgs/maaend/package.nix)
+          nix_update() {
+            nix run nixpkgs#nix-update -- "$@"
+          }
 
-            git add pkgs/maaend/package.nix pkgs/maaend/go-service.nix
-            git commit -m "maaend: ${OLD_VERSION} -> ${NEW_VERSION}"
-            git push
+          git config user.name "$BOT_NAME"
+          git config user.email "$BOT_EMAIL"
+
+          git switch -f -C main origin/main >/dev/null 2>&1 || true
+          git clean -fdq
+
+          msg_file=$(mktemp)
+          if nix_update --flake --use-update-script --write-commit-message "$msg_file" maaend; then
+            if [ -z "$(git status --porcelain)" ]; then
+              echo "No changes for maaend"
+              echo "| \`maaend\` | no changes |" >> "$GITHUB_STEP_SUMMARY"
+            else
+              if [ ! -s "$msg_file" ]; then
+                echo "maaend: update" > "$msg_file"
+              fi
+
+              title=$(head -n1 "$msg_file")
+              git add -A
+              git commit -F "$msg_file"
+
+              if git pull --rebase origin main && git push origin main; then
+                echo "| \`maaend\` | $title (pushed to main) |" >> "$GITHUB_STEP_SUMMARY"
+              else
+                echo "::warning::Failed to push maaend to main"
+                echo "| \`maaend\` | push failed |" >> "$GITHUB_STEP_SUMMARY"
+              fi
+            fi
           else
-            echo "No changes to maaend"
+            echo "::warning::nix-update failed for maaend"
+            echo "| \`maaend\` | failed |" >> "$GITHUB_STEP_SUMMARY"
           fi
+
+          rm -f "$msg_file"
+          exit 0

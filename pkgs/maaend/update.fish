@@ -1,7 +1,7 @@
 #!/usr/bin/env -S nix shell nixpkgs#fish nixpkgs#curl nixpkgs#jq nixpkgs#gnused nixpkgs#git nixpkgs#nix --command fish
 
 set repo MaaEnd/MaaEnd
-set pkg_dir (path resolve (status dirname))
+set pkg_dir (pwd)/pkgs/maaend
 set pkg_file $pkg_dir/package.nix
 set go_service_file $pkg_dir/go-service.nix
 
