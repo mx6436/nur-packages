@@ -13,18 +13,20 @@
 
 let
   pname = "maa-debugger";
-  version = "unstable-2026-04-24";
+  # rft/nodejs is a rewrite branch without releases of its own, so the version
+  # is the latest tag reachable from the branch plus the commit date.
+  version = "1.19.2-unstable-2026-08-08";
 
   pnpm = pnpm_12;
 
   src = fetchFromGitHub {
     owner = "MaaXYZ";
     repo = "MaaDebugger";
-    rev = "10ee13d2c98964ee2c9605e5596335676bfe4b6e";
-    hash = "sha256-MQpyic7pNx4Rktc7ugMKqDNES6IrvZ9fAeuMZYURyGQ=";
+    rev = "927f2b9bd82a3550243ca914cebee9412b018b8e";
+    hash = "sha256-JLsBvmA/katLHR26D6d8xJ7eGOQQOPTXHSqLjINhSlo=";
   };
 
-  vendorHash = "sha256-8fg5Yg7gy28V4nj+Qu3ZuvMX/qtbxoNXXfxPYSWlypY=";
+  vendorHash = "sha256-j3JweOUW9oGX3cnpbtzE/JOggtptwZDPM+TSsGcIt80=";
 
   frontend = stdenvNoCC.mkDerivation {
     pname = "${pname}-frontend";
@@ -36,7 +38,7 @@ let
       inherit pname version src;
       fetcherVersion = 4;
       inherit pnpm;
-      hash = "sha256-CJ0g+B1bOJV/aMHMV5e6dJW7bPjLyGq99qdrroQA9Ao=";
+      hash = "sha256-uYtQC142M8+zp6BCfwX/uIqfLqdGK5TnaeYArMBxtqs=";
       sourceRoot = "${src.name}/web";
     };
 
@@ -54,7 +56,7 @@ let
 
     installPhase = ''
       mkdir -p $out
-      mv server/frontend/dist $out/dist
+      mv web/dist $out/dist
     '';
   };
 in
@@ -96,6 +98,12 @@ buildGoModule (finalAttrs: {
     wrapProgram $out/bin/MaaDebugger \
       --set-default MAAFW_BINARY_PATH $out/lib/maafw
   '';
+
+  passthru = {
+    # Exposed so nix-update can refresh the frontend dependency hash.
+    inherit (frontend) pnpmDeps;
+    updateScript = ./update.fish;
+  };
 
   meta = {
     description = "Official desktop debugger for MaaFramework, featuring a web-based UI and real-time task inspection.";
