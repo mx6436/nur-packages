@@ -13,7 +13,7 @@
 
 let
   pname = "maa-debugger";
-  version = "unstable-2026-04-24";
+  version = "1.20.1";
 
   pnpm = pnpm_12;
 
