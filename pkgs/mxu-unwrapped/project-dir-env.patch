@@ -1,0 +1,18 @@
+diff --git a/src-tauri/src/commands/utils.rs b/src-tauri/src/commands/utils.rs
+index 495b8da..0d4ab71 100644
+--- a/src-tauri/src/commands/utils.rs
++++ b/src-tauri/src/commands/utils.rs
+@@ -498,6 +498,13 @@ pub fn get_exe_directory() -> Result<PathBuf, String> {
+ }
+ 
+ fn project_dir_for_executable(exe_path: &std::path::Path) -> Option<PathBuf> {
++    if let Some(dir) = std::env::var_os("MXU_PROJECT_DIR") {
++        let dir = PathBuf::from(dir);
++        if dir.is_absolute() {
++            return Some(dir);
++        }
++    }
++
+     let exe_dir = exe_path.parent()?;
+ 
+     #[cfg(target_os = "macos")]

@@ -1,17 +1,14 @@
 {
-  android-tools,
   callPackage,
   copyDesktopItems,
   fetchFromGitHub,
-  glib-networking,
   lib,
-  libayatana-appindicator,
   maa-framework,
   makeDesktopItem,
+  makeWrapper,
   mxu-unwrapped,
   nssTools,
   stdenvNoCC,
-  wrapGAppsHook3,
 }:
 
 let
@@ -61,7 +58,6 @@ let
   };
 
   runtimeTools = [
-    android-tools
     nssTools
   ];
 
@@ -88,13 +84,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
   passthru.updateScript = ./update.fish;
 
-  buildInputs = [
-    glib-networking
-  ];
-
   nativeBuildInputs = [
     copyDesktopItems
-    wrapGAppsHook3
+    makeWrapper
   ];
 
   postPatch = ''
@@ -108,12 +100,13 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
     mkdir -p $out/bin $out/lib/{maafw,agent} $out/share/icons/hicolor/512x512/apps
 
-    # MXU hardcodes MAA library path to $exe_dir/maafw
     cp -rT ${maa-framework}/lib $out/lib/maafw
     cp -rT ${maa-framework}/share/MaaAgentBinary $out/lib/maafw/MaaAgentBinary
 
-    cp ${mxu-unwrapped}/bin/mxu $out/lib/mxu
-    ln -s $out/lib/mxu $out/bin/MaaEnd  # This symlink will be wrapped by wrapGAppsHook3
+    makeWrapper ${mxu-unwrapped}/bin/mxu $out/bin/MaaEnd \
+      --inherit-argv0 \
+      --set MXU_PROJECT_DIR $out/lib \
+      --prefix PATH : ${lib.makeBinPath runtimeTools}
 
     cp ${go-service}/bin/go-service $out/lib/agent/go-service
     cp ${cpp-algo}/agent/cpp-algo $out/lib/agent/cpp-algo
@@ -127,16 +120,6 @@ stdenvNoCC.mkDerivation (finalAttrs: {
     cp $out/lib/locales/MaaEnd-Tiny.png $out/share/icons/hicolor/512x512/apps/MaaEnd-Tiny.png
 
     runHook postInstall
-  '';
-
-  preFixup = ''
-    gappsWrapperArgs+=(
-      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libayatana-appindicator ]}
-      --prefix PATH : ${lib.makeBinPath runtimeTools}
-    )
-
-    substituteInPlace $out/share/applications/maaend.desktop \
-      --replace-fail "Exec=MaaEnd" "Exec=$out/bin/MaaEnd"
   '';
 
   desktopItems = [

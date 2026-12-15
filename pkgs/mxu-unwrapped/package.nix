@@ -11,9 +11,12 @@
   rustPlatform,
 
   aws-lc,
+  android-tools,
+  glib-networking,
   libayatana-appindicator,
   openssl,
   webkitgtk_4_1,
+  wrapGAppsHook3,
 }:
 
 let
@@ -27,7 +30,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   __structuredAttrs = true;
 
   src = fetchFromGitHub {
-    owner = "MistEO";
+    owner = "MaaXYZ";
     repo = "MXU";
     tag = "v${finalAttrs.version}";
     hash = "sha256-EoDEwG9wQg1mCWSHA85XK2Gd7M4vgcRpympOuCGs7AA=";
@@ -52,9 +55,9 @@ rustPlatform.buildRustPackage (finalAttrs: {
 
   patches = [
     ./disable-auto-update.patch
+    ./project-dir-env.patch
   ];
 
-  # write version to config files, as what they should be
   postPatch = ''
     substituteInPlace src-tauri/tauri.conf.json --replace-fail \
       "0.1.0" "${finalAttrs.version}"
@@ -69,14 +72,23 @@ rustPlatform.buildRustPackage (finalAttrs: {
     pkg-config
     pnpm
     pnpmConfigHook
+    wrapGAppsHook3
   ];
 
   buildInputs = [
     aws-lc
+    glib-networking
     libayatana-appindicator
     openssl
     webkitgtk_4_1
   ];
+
+  preFixup = ''
+    gappsWrapperArgs+=(
+      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ libayatana-appindicator ]}
+      --prefix PATH : ${lib.makeBinPath [ android-tools ]}
+    )
+  '';
 
   meta = {
     description = "MaaFramework Next UI";
