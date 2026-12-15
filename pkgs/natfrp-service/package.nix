@@ -31,10 +31,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   dontStrip = true; # no section header
 
   meta = {
-    description = "Sakura Frp Launcher.";
+    description = "Sakura Frp Launcher";
     homepage = "https://www.natfrp.com";
     license = lib.licenses.unfree;
-    maintainers = [ ];
     mainProgram = "natfrp-service";
     platforms = [ "x86_64-linux" ];
   };
