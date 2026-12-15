@@ -5,7 +5,8 @@ set pkg_file (pwd)/pkgs/maa-framework/package.nix
 
 set submodules \
     "source/MaaUtils MaaXYZ/MaaUtils MaaUtils" \
-    "3rdparty/MaaAgentBinary MaaXYZ/MaaAgentBinary MaaAgentBinary"
+    "3rdparty/MaaAgentBinary MaaXYZ/MaaAgentBinary MaaAgentBinary" \
+    "3rdparty/IXWebSocket machinezone/IXWebSocket IXWebSocket"
 
 set tmpdir (mktemp -d)
 
