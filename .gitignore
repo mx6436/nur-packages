@@ -1,9 +1,4 @@
 result
 result-*
 
-# Runtime data directory created by MaaDebugger
-.maa/
-
-# AI
-.sisyphus
-docs/superpowers
+.claude/worktrees
