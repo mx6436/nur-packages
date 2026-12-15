@@ -8,6 +8,7 @@
   boost188,
   cmake,
   lib,
+  ninja,
   maa-framework,
   onnxruntime,
   opencv,
@@ -30,6 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
 
   nativeBuildInputs = [
     cmake
+    ninja
   ];
 
   buildInputs = [
