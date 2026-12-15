@@ -9,6 +9,7 @@
   libei,
   libffi,
   libsodium,
+  ninja,
   onnxruntime,
   opencv,
   pipewire,
@@ -29,6 +30,13 @@ let
     hash = "sha256-5qz8jUmJQLMMgaGNDKlRKj582rEqpazovOy/PWbxOXI=";
   };
 
+  IXWebSocket = fetchFromGitHub {
+    owner = "machinezone";
+    repo = "IXWebSocket";
+    rev = "3d9c87b546f2eb9ac42f4f5d213ea0f191181fe7";
+    hash = "sha256-+eEpIjoEPFejtyeo2q03AR8EmKCggP8I2hoWOLEJikA=";
+  };
+
   # runtime agent binaries, installed to $out/share/MaaAgentBinary
   MaaAgentBinary = fetchFromGitHub {
     owner = "MaaXYZ";
@@ -40,7 +48,7 @@ in
 
 stdenv.mkDerivation (finalAttrs: {
   pname = "maa-framework";
-  version = "6.1.0-beta.2";
+  version = "6.1.0-rc.1";
 
   __structuredAttrs = true;
   strictDeps = true;
@@ -49,11 +57,12 @@ stdenv.mkDerivation (finalAttrs: {
     owner = "MaaXYZ";
     repo = "MaaFramework";
     tag = "v${finalAttrs.version}";
-    sha256 = "sha256-QgXKR2hxBUxqQkuc/mJqLtbuSTcMnJtf7VVdQMGKCHY=";
+    sha256 = "sha256-/2SzCwWIRscTff6rWXGTec8+zqzULFV4MBxO3BCEzj4=";
   };
 
   nativeBuildInputs = [
     cmake
+    ninja
     pkg-config
   ];
 
@@ -78,6 +87,7 @@ stdenv.mkDerivation (finalAttrs: {
   postUnpack = ''
     cp -rT ${MaaUtils} "$sourceRoot/source/MaaUtils"
     cp -rT ${MaaAgentBinary} "$sourceRoot/3rdparty/MaaAgentBinary"
+    cp -rT ${IXWebSocket} "$sourceRoot/3rdparty/IXWebSocket"
   '';
 
   postPatch = ''
