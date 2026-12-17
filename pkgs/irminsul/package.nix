@@ -48,16 +48,16 @@ in
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "irminsul";
-  version = "0.2.3";
+  version = "0.2.4";
 
   src = fetchFromGitHub {
     owner = "konkers";
     repo = "irminsul";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-ldFrCRF0DlXivvQDhNuqPtSlUfEEi3DqTzsaJcODxYQ=";
+    hash = "sha256-fPb8YX2MTESw//k7iy4cSP2GvXIfwb0YNkdbmS27e2o=";
   };
 
-  cargoHash = "sha256-D1/uNbuR4g8BCD/hXA35TAQNBF4bU9WARNfRmSs3ysU=";
+  cargoHash = "sha256-vDaAcmumSM2fS22chqWdu3bSEKeod88M0azT+l4HSIU=";
 
   patches = [ ./disable-self-update.patch ];
 
