@@ -15,18 +15,18 @@ let
   pname = "maa-debugger";
   # rft/nodejs is a rewrite branch without releases of its own, so the version
   # is the latest tag reachable from the branch plus the commit date.
-  version = "1.19.2-unstable-2026-08-08";
+  version = "1.19.2-unstable-2026-12-19";
 
   pnpm = pnpm_12;
 
   src = fetchFromGitHub {
     owner = "MaaXYZ";
     repo = "MaaDebugger";
-    rev = "927f2b9bd82a3550243ca914cebee9412b018b8e";
-    hash = "sha256-JLsBvmA/katLHR26D6d8xJ7eGOQQOPTXHSqLjINhSlo=";
+    rev = "90c06192ae5d7073fb2dfe6ddd1c71fcfed6ef41";
+    hash = "sha256-DN2ce8YBnTQ7ktfdKweQn2FtEw++xgaYKvQBax9Cbic=";
   };
 
-  vendorHash = "sha256-j3JweOUW9oGX3cnpbtzE/JOggtptwZDPM+TSsGcIt80=";
+  vendorHash = "sha256-Qk4tuNzSvIA3VYv2oUcKmMaQdvwX4Pju3qXewndt5Jk=";
 
   frontend = stdenvNoCC.mkDerivation {
     pname = "${pname}-frontend";
