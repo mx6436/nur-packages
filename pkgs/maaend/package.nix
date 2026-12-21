@@ -2,6 +2,7 @@
   callPackage,
   copyDesktopItems,
   fetchFromGitHub,
+  fetchpatch,
   lib,
   maa-framework,
   makeDesktopItem,
@@ -81,6 +82,14 @@ stdenvNoCC.mkDerivation (finalAttrs: {
 
   __structuredAttrs = true;
   strictDeps = true;
+
+  patches = [
+    (fetchpatch {
+      name = "scene-exit.patch";
+      url = "https://github.com/MaaEnd/MaaEnd/compare/fa17b0910cfb34366ecabef485502182bddbb910...671f42befe38b5d76e257ce5bfe80d1104cb52ea.diff";
+      hash = "sha256-0CTwsJMufToPH6K2MLETQwKOJwnpb6w4OB5NGQ4xcJo=";
+    })
+  ];
 
   passthru.updateScript = ./update.fish;
 
