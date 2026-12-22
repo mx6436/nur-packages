@@ -9,14 +9,15 @@
   pnpmConfigHook,
   pkg-config,
   rustPlatform,
+  wrapGAppsHook3,
 
   aws-lc,
   android-tools,
   glib-networking,
+  gst_all_1,
   libayatana-appindicator,
   openssl,
   webkitgtk_4_1,
-  wrapGAppsHook3,
 }:
 
 let
@@ -78,6 +79,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
   buildInputs = [
     aws-lc
     glib-networking
+    gst_all_1.gst-plugins-good
     libayatana-appindicator
     openssl
     webkitgtk_4_1
