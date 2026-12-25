@@ -1,18 +1,18 @@
 {
-  "gameDataRev": "957e082a26122ad5a9f41d7b7746a363c7fcef25",
+  "gameDataRev": "1d1c113d09a6087123687227eb37ebff699fff5f",
   "files": {
-    "AvatarConfig.json": "sha256-WHQ7NKnNUi40De8lsfKEsrTeSimJyjA8JAa1te+Tgkk=",
-    "AvatarConfigLD.json": "sha256-zYMRq2xNBIrMbA3NMAgDDCSj0uWV9E6rYsvxVqJ+qyQ=",
-    "EquipmentConfig.json": "sha256-w4DY4bMcAby0/x9/eC2hrSZe1YzJRYvw+4yhmOQHx5Q=",
-    "RelicSetConfig.json": "sha256-sH/RAqSDUCCuQnb3bGhjmO5MoUowENOFO0rQCb4PjvU=",
-    "ItemConfig.json": "sha256-lByFBn4umQNxJQ6lEve8H1VlOHp/mcjmyIbLU0ow7e8=",
-    "AvatarSkillTreeConfig.json": "sha256-zc9DCHOPCfpb6WzeMJXXbWxItK+MroYXnaTdXM5ILwQ=",
-    "AvatarSkillTreeConfigLD.json": "sha256-rQ9M9FaQURljbzOeSCg7DsfSd9qQKRJczzPKYx3bSXs=",
+    "AvatarConfig.json": "sha256-TaZel3LoXWIP+C/Lqy5PDodJz2WO18VCgVJWA6CMaWA=",
+    "AvatarConfigLD.json": "sha256-Cpo3uCpbZJJkGO7JJeFap9ZiGu2CjhttvMBD3jd8JZ0=",
+    "EquipmentConfig.json": "sha256-ifFar32xRkmqfuQS3nJh27XDPaZJ0o7gZKdyKuLuT68=",
+    "RelicSetConfig.json": "sha256-XibJlV4Y/M6pTT27Hz3SHwaluVO9UtPQ2809nXsVfvs=",
+    "ItemConfig.json": "sha256-XWUc92uATVFc2cejadjS0BeH5AzJHorojH0hqR82PaY=",
+    "AvatarSkillTreeConfig.json": "sha256-1AYwoUXojsx49KY7Nesvbik2pbVIwJ0ta6SxWzk6DYo=",
+    "AvatarSkillTreeConfigLD.json": "sha256-d64mmbLEw8f9AQRFQ9HwIuB15IFFKVBmUky/5wK4RDU=",
     "MultiplePathAvatarConfig.json": "sha256-cFVt65zPOM70Pib0jhqWBxHEFk14AMrP9pj/Ko6ebVk=",
-    "RelicConfig.json": "sha256-YajBgtZFiF6bADfOe8YvLPxVuDzGtt9uoVfKw1UpgG0=",
+    "RelicConfig.json": "sha256-UYTAxpX4ndZLM3BC7fdiPMSzV+7dDLeRzBlHtwtt1qk=",
     "RelicMainAffixConfig.json": "sha256-EtKxp0untMcrCOrtq9T+KAS/kJNWd2qBC4vLPJzW7Is=",
     "RelicSubAffixConfig.json": "sha256-UuxusWfanSzXvOdpYNgDH3md4l9L7NfxX00lOg+Uiec=",
     "AvatarExRankConfig.json": "sha256-UviIhiwChTiz32t5xDNpjehFLd3MHewVi4i/QIetK0Q=",
-    "TextMapEN.json": "sha256-xviuHbr3U+HCikT9udcA4hAMpQ0tO4OUCOATckHuuBA="
+    "TextMapEN.json": "sha256-a7EzemjG+8vvudK1Y4O2CqSM4uVen31MmKsgj7ER9UQ="
   }
 }
