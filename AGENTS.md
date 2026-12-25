@@ -1,9 +1,3 @@
-# CLAUDE.md
-
-This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
-
-## 仓库
-
 个人 NUR 仓库（`mx6436`），flake 输入为 `nixos-unstable`。除本文件说明的仓库结构外，构建、打包与代码风格遵循 nixpkgs 规范，不在此重复；某个包特有的处理方式记录在该包的源码注释中。
 
 ## 常用命令
