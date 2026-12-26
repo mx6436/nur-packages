@@ -15,15 +15,15 @@ let
   pname = "maa-debugger";
   # rft/nodejs is a rewrite branch without releases of its own, so the version
   # is the latest tag reachable from the branch plus the commit date.
-  version = "1.19.2-unstable-2026-12-24";
+  version = "1.19.2-unstable-2026-12-26";
 
   pnpm = pnpm_12;
 
   src = fetchFromGitHub {
     owner = "MaaXYZ";
     repo = "MaaDebugger";
-    rev = "2d872fbd11aeda2caa9f7d9ca7e406b0b7b47b30";
-    hash = "sha256-QyCqMClvrU8z0EDSLE+218bU7vmlx1puxBlDmiFTIkM=";
+    rev = "fda93949fab4a4aebaed330b02f07f0a3bc68ccc";
+    hash = "sha256-kn3ul934mcK0KtNJ8/8wHYm5W18SgcnkEWaPdLZHGEM=";
   };
 
   vendorHash = "sha256-QUy/2giVugh70i+ERabwkVMOFRNUNoiP+378EfT0qi4=";
