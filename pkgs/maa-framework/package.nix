@@ -114,20 +114,16 @@ stdenv.mkDerivation (finalAttrs: {
       --replace-fail \
       "OpenCV REQUIRED COMPONENTS core imgproc imgcodecs" \
       "OpenCV REQUIRED COMPONENTS core imgproc imgcodecs features2d calib3d flann"
-
-    # gcc 16 在 -Wpedantic 下无法编译 PipeWire/SPA 头文件里的 GNU 复合字面量；
-    # fastdeploy 的多态类没有虚析构函数，-Wdelete-non-virtual-dtor 会在 MaaFramework
-    # 的 InferenceContext::make_shared 里被误报为 error
-    substituteInPlace source/MaaUtils/cmake/config.cmake \
-      --replace-fail \
-      '"-Wall;-Werror;-Wextra;-Wpedantic;-Wno-missing-field-initializers"' \
-      '"-Wall;-Werror;-Wextra;-Wno-missing-field-initializers;-Wno-error=delete-non-virtual-dtor"'
   '';
 
   cmakeFlags = [
     (lib.cmakeFeature "MAA_HASH_VERSION" finalAttrs.version)
     (lib.cmakeBool "WITH_RPATH_LIBRARY" false)
     (lib.cmakeBool "WITH_IOS_CONTROLLER" false) # build problem
+    # gcc 16 在 -Wpedantic 下无法编译 PipeWire/SPA 头文件里的 GNU 复合字面量；
+    # fastdeploy 的多态类没有虚析构函数，-Wdelete-non-virtual-dtor 会在 MaaFramework
+    # 的 InferenceContext::make_shared 里被误报为 error
+    (lib.cmakeFeature "CMAKE_CXX_FLAGS" "-Wno-error=pedantic -Wno-error=delete-non-virtual-dtor")
   ];
 
   meta = {
