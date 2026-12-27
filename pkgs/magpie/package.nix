@@ -32,7 +32,7 @@ in
 
 buildGoModule (finalAttrs: {
   pname = "magpie";
-  version = "0.1.7781";
+  version = "0.1.7811";
 
   __structuredAttrs = true;
 
@@ -40,10 +40,10 @@ buildGoModule (finalAttrs: {
     owner = "yetone";
     repo = "magpie";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-UhJ6tsONrzRjQd+IOzjYeYJiWdu/CErQoL5VWbRC+/Y=";
+    hash = "sha256-qvN9uitvlrIMN5SLCv3lEdTx0QL+aCPyqkW3sOqiGwM=";
   };
 
-  vendorHash = "sha256-FZ7S67zkOzScKkJloE8Rq66wtgmzhsdH89l8wPf8bY4=";
+  vendorHash = "sha256-9nMvzt+liiFQgxFghrR4bMkYN5QGmD7DocZpRREA/TA=";
 
   subPackages = [ "." ];
 
