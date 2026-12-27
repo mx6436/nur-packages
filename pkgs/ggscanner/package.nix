@@ -4,6 +4,7 @@
   fetchurl,
   lib,
   libGL,
+  libei,
   libpcap,
   libx11,
   libxcb,
@@ -17,6 +18,7 @@
   onnxruntime,
   openssl,
   pkg-config,
+  pipewire,
   rustPlatform,
   wayland,
   xdotool,
@@ -30,8 +32,8 @@ let
   src = fetchFromGitHub {
     owner = "mx6436";
     repo = "GGScanner";
-    rev = "87e39c4d81264f31b1a00948e55c68073b33bb41";
-    hash = "sha256-fsYGIoroyDiwhfEks/7f980U28q3w4mE1qQKwoiue3M=";
+    rev = "717f546eac08a3a926caf1ac6da7644f4f894ca3";
+    hash = "sha256-eDfeVGUONBPFKFePvX5ijO9b8gLOYZvtkY9DW8S3DAI=";
   };
 
   lfsFiles = {
@@ -55,6 +57,7 @@ let
 
   runtimeLibs = [
     libGL
+    libei
     libx11
     libxcb
     libxcursor
@@ -62,6 +65,7 @@ let
     libxinerama
     libxkbcommon
     libxrandr
+    pipewire
     wayland
     xdotool
     zstd
@@ -80,7 +84,7 @@ in
 rustPlatform.buildRustPackage {
   inherit pname version src;
 
-  cargoHash = "sha256-C8FsPqFGwze8d3dHTmDk2n9qCZU3xojiI3GQYq6lsrw=";
+  cargoHash = "sha256-ybyWYT8BzpAQ4fR5C832hsT4JCu3IpTm/chwCrJAip4=";
 
   nativeBuildInputs = [
     copyDesktopItems
