@@ -2,7 +2,7 @@
 
 set pkg_name maa-debugger
 set repo MaaXYZ/MaaDebugger
-set branch rft/nodejs
+set branch v2
 set pkg_file (pwd)/pkgs/$pkg_name/package.nix
 
 set tmpdir (mktemp -d)

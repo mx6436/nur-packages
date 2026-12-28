@@ -13,7 +13,7 @@
 
 let
   pname = "maa-debugger";
-  # rft/nodejs is a rewrite branch without releases of its own, so the version
+  # v2 is a rewrite branch without releases of its own, so the version
   # is the latest tag reachable from the branch plus the commit date.
   version = "1.19.2-unstable-2026-12-26";
 
@@ -107,7 +107,7 @@ buildGoModule (finalAttrs: {
 
   meta = {
     description = "Official desktop debugger for MaaFramework, featuring a web-based UI and real-time task inspection.";
-    homepage = "https://github.com/MaaXYZ/MaaDebugger/tree/rft/nodejs";
+    homepage = "https://github.com/MaaXYZ/MaaDebugger/tree/v2";
     license = lib.licenses.mit;
     mainProgram = "MaaDebugger";
     platforms = lib.platforms.linux;
