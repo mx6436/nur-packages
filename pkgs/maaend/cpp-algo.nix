@@ -75,6 +75,7 @@ stdenv.mkDerivation (finalAttrs: {
     (lib.cmakeBool "BUILD_MAA_UTILS" false)
     (lib.cmakeBool "WITH_RPATH_LIBRARY" false)
     # OpenCV 4.14 弃用了 Mat_ 的逗号初始化，而 MaaEnd 官方依赖 OpenCV 4.12。
-    (lib.cmakeFeature "CMAKE_CXX_FLAGS" "-Wno-error=deprecated-declarations")
+    # GCC 16 对 std::optional 误报 maybe-uninitialized。
+    (lib.cmakeFeature "CMAKE_CXX_FLAGS" "-Wno-error=deprecated-declarations -Wno-error=maybe-uninitialized")
   ];
 })
