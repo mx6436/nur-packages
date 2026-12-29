@@ -86,8 +86,13 @@ stdenvNoCC.mkDerivation (finalAttrs: {
   patches = [
     (fetchpatch {
       name = "scene-exit.patch";
-      url = "https://github.com/MaaEnd/MaaEnd/compare/fa17b0910cfb34366ecabef485502182bddbb910...671f42befe38b5d76e257ce5bfe80d1104cb52ea.diff";
-      hash = "sha256-0CTwsJMufToPH6K2MLETQwKOJwnpb6w4OB5NGQ4xcJo=";
+      url = "https://github.com/MaaEnd/MaaEnd/compare/f6a8445e4371337c98f6aa64e6ce1652d7011a5e...21334d70d535bfbe2347ddcadb78e5e8102df44b.diff";
+      hash = "sha256-7rfwibqfMAtfrijM41NkW04n8ADDcMm4pQDdT0SmkLg=";
+    })
+    (fetchpatch {
+      name = "environment-monitoring-mission-map.patch";
+      url = "https://github.com/MaaEnd/MaaEnd/compare/21334d70d535bfbe2347ddcadb78e5e8102df44b...c95d3e0de1d0f0310f48bbf9b149ddd9cd0d19c2.diff";
+      hash = "sha256-QNaVY4J64hYxB8H4A4cstHgNjWN9cSAZnEtINJMLdf4=";
     })
   ];
 
