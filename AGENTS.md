@@ -20,7 +20,7 @@ nix build --no-link --print-out-paths -f ci.nix cacheOutputs      # 复现 CI �
 
 ## 自动更新与 CI
 
-更新与构建由 `.github/workflows/` 下的工作流驱动。包的自动更新逻辑写在 `pkgs/<包名>/update.fish`，通过 `passthru.updateScript` 暴露；触发条件和具体流程直接看对应的 workflow 文件。
+更新与构建由 `.github/workflows/` 下的工作流驱动。包的自动更新逻辑写在 `pkgs/<包名>/update.fish`，通过 `passthru.updateScript` 暴露；没有 update script 的包会回退到 nix-update 默认更新器。触发条件和具体流程直接看对应的 workflow 文件。
 
 ## 提交信息
 
