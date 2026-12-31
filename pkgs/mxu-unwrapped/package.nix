@@ -4,6 +4,7 @@
   fetchPnpmDeps,
 
   cargo-tauri,
+  nix-update-script,
   nodejs,
   pnpm_12,
   pnpmConfigHook,
@@ -91,6 +92,10 @@ rustPlatform.buildRustPackage (finalAttrs: {
       --prefix PATH : ${lib.makeBinPath [ android-tools ]}
     )
   '';
+
+  passthru.updateScript = nix-update-script {
+    extraArgs = [ "--version=unstable" ];
+  };
 
   meta = {
     description = "MaaFramework Next UI";
