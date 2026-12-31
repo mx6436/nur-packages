@@ -27,7 +27,7 @@ in
 
 rustPlatform.buildRustPackage (finalAttrs: {
   pname = "mxu-unwrapped";
-  version = "2.13.1";
+  version = "2.14.0-beta.2";
 
   __structuredAttrs = true;
 
@@ -35,7 +35,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     owner = "MaaXYZ";
     repo = "MXU";
     tag = "v${finalAttrs.version}";
-    hash = "sha256-uscIy0pKf4JD5yu6LNZaushIxjhl6OANQIg79LSDJrA=";
+    hash = "sha256-a+8LRY7KxObhvfGOA3yDA120rWYHoCS1pLmXqf8pCDE=";
   };
 
   pnpmDeps = fetchPnpmDeps {
@@ -45,7 +45,7 @@ rustPlatform.buildRustPackage (finalAttrs: {
     hash = "sha256-viicjbQj1AEpvR4FOBFsKPUKlcV/2/3B3/9xLnuW7Uk=";
   };
 
-  cargoHash = "sha256-/rXkhOBzhvHpv5lfSPxchxHm/1aCZgN9/kYfsETxKOM=";
+  cargoHash = "sha256-5YRB0MNNlirvESdVcTBg1co0Fm8K/ifDz+N++TRFeKs=";
   cargoRoot = "src-tauri";
   buildAndTestSubdir = finalAttrs.cargoRoot;
 
