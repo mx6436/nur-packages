@@ -15,18 +15,18 @@ let
   pname = "maa-debugger";
   # v2 is a rewrite branch without releases of its own, so the version
   # is the latest tag reachable from the branch plus the commit date.
-  version = "1.19.2-unstable-2026-12-26";
+  version = "1.19.2-unstable-2026-12-31";
 
   pnpm = pnpm_12;
 
   src = fetchFromGitHub {
     owner = "MaaXYZ";
     repo = "MaaDebugger";
-    rev = "fda93949fab4a4aebaed330b02f07f0a3bc68ccc";
-    hash = "sha256-kn3ul934mcK0KtNJ8/8wHYm5W18SgcnkEWaPdLZHGEM=";
+    rev = "1a61371e804565df26aa6ad310a608ccc9c76042";
+    hash = "sha256-tTj8aqrcZi7MUFz0AIGWeRUXDoZThAdG+b8MF5Qu9JQ=";
   };
 
-  vendorHash = "sha256-QUy/2giVugh70i+ERabwkVMOFRNUNoiP+378EfT0qi4=";
+  vendorHash = "sha256-RIC/CwBo37PFbnXF7HcvOU2FyrhM2gOtbyqX5GiAlwc=";
 
   frontend = stdenvNoCC.mkDerivation {
     pname = "${pname}-frontend";
@@ -81,11 +81,16 @@ buildGoModule (finalAttrs: {
 
   nativeBuildInputs = [
     makeWrapper
+    nodejs
   ];
 
   preConfigure = ''
     mkdir -p server/frontend/dist
     cp -r ${frontend}/dist/* server/frontend/dist/
+  '';
+
+  preBuild = ''
+    node ../scripts/gen-openapi.mjs
   '';
 
   postInstall = ''
