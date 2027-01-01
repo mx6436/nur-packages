@@ -81,11 +81,16 @@ buildGoModule (finalAttrs: {
 
   nativeBuildInputs = [
     makeWrapper
+    nodejs
   ];
 
   preConfigure = ''
     mkdir -p server/frontend/dist
     cp -r ${frontend}/dist/* server/frontend/dist/
+  '';
+
+  preBuild = ''
+    node ../scripts/gen-openapi.mjs
   '';
 
   postInstall = ''
